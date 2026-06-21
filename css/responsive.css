@@ -1,0 +1,8 @@
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+  }
+  .page {
+    padding: 30px;
+  }
+}

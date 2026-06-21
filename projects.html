@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nur Mimi Hasmida binti Suhairul</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+<style>
+/* ================= GLOBAL ================= */
+body {
+  margin: 0;
+  font-family: monospace;
+  overflow-x: hidden;
+  color: white;
+
+  background-color: black;
+  background-position: 0 0;
+
+  transition: background-position 0.1s linear;
+}
+a { color: #0ff; text-decoration: none; }
+a:hover { text-shadow: 0 0 5px #0ff,0 0 10px #0ff; }
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  display: flex;
+  justify-content: center;
+  background: rgba(0,0,0,0.7);
+  z-index: 999;
+  padding: 10px 0;
+}
+.navbar ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+.navbar ul li a { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: white; transition: 0.3s; }
+.navbar ul li a:hover { color: #0ff; text-shadow: 0 0 5px #0ff, 0 0 10px #0ff; }
+
+/* ================= HEADER ================= */
+.header-container {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+canvas { position: absolute; top:0; left:0; }
+#myProjectBtn {
+  position: absolute; bottom:60px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: white;
+  background: black;
+  border: 2px solid white;
+  padding: 15px 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#myProjectBtn:hover {
+  background: white; color: black;
+  box-shadow: 0 0 10px #fff, 0 0 30px #0ff;
+}
+
+/* ================= PROJECT ================= */
+.project-section {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 60px;
+  gap: 40px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  
+}
+.project-section.show {
+  opacity:1; transform: translateY(0);
+}
+.project-left { width: 45%; }
+.project-left h1 { font-family: 'Orbitron', sans-serif; font-size: 50px; line-height: 1.2; }
+.project-left span { display: block; font-family: 'Share Tech Mono', monospace; font-size:16px; opacity:0.6; margin-top:10px; }
+
+.project-right { width: 55%; display:flex; flex-direction:column; gap:20px; }
+.project-image {
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+  background: black;
+  max-width: 600px;
+
+  /* 🔥 FORCE SAME RATIO */
+  aspect-ratio: 16 / 9;
+}
+.slider {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.slider img {
+  width: 100%;
+  height: 100%;              /* force same height */
+  flex-shrink: 0;
+  object-fit: cover;         /* crop nicely */
+  object-position: center;   /* center image */
+}
+
+.project-image img { transition:0.5s; }
+.project-image:hover img {
+  transform: scale(1.05);
+  /* REMOVE GLOW */
+  box-shadow: none;
+}
+.project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,255,255,0.05);
+  opacity: 0;
+  transition: 0.3s;
+}
+.project-image:hover::after {
+  opacity: 1;
+}
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  font-size: 24px;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 10;
+  transition: 0.3s;
+}
+.slider-arrow:hover {
+  background: rgba(0,255,255,0.7);
+}
+.arrow-left { left: 5px; }
+.arrow-right { right: 5px; }
+
+.project-right p { font-size:14px; line-height:1.6; max-width:500px; }
+.tech-badges span {
+  display:inline-block; margin-right:8px; padding:3px 8px;
+  background:#0ff; color:black; font-size:12px; border-radius:4px;
+  transition:0.3s;
+}
+.tech-badges span:hover { text-shadow:0 0 5px #0ff,0 0 10px #0ff; }
+
+/* ================= ABOUT ================= */
+.about-section { padding:60px; text-align:center; background:#0d0d0d; }
+.about-section h2 { font-family:'Orbitron',sans-serif; font-size:40px; }
+.about-section p { max-width:600px; margin:20px auto; line-height:1.6; opacity:0.8; }
+.about-section .skills span { display:inline-block; margin:5px 5px; padding:5px 10px; background:#0ff; color:black; font-size:12px; border-radius:4px; }
+
+/* ================= CONTACT ================= */
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 60px;
+  text-align: center;
+  background: black;
+}
+
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(0,255,255,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.15) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  transform: perspective(900px) rotateX(70deg) scale(1.5);
+  transform-origin: center;
+
+  opacity: 0.3;
+  animation: contactGridMove 8s linear infinite;
+}
+
+.contact-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at center,
+    rgba(0,255,255,0.12),
+    transparent 65%
+  );
+}
+
+.contact-section > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes contactGridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 80px 80px;
+  }
+}
+.contact-section h2 { font-family:'Orbitron',sans-serif; font-size:40px; }
+.contact-section p { margin:10px 0; }
+.contact-section .social-links a { margin:0 10px; font-size:14px; }
+
+/* ================= BACK TO TOP ================= */
+#backToTop {
+  position: fixed; bottom:20px; right:20px;
+  background:#0ff; color:black; border:none;
+  padding:10px 15px; font-size:16px; border-radius:5px;
+  cursor:pointer; display:none; z-index:999;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+  .project-section { flex-direction:column; text-align:center; }
+  .project-left, .project-right { width:100%; }
+  .project-left h1 { font-size:30px; }
+  .slider-arrow { display:none; }
+}
+.project-link {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+.project-image {
+  cursor: pointer;
+}
+.hero-subtitle {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-family: 'Share Tech Mono', monospace;
+  text-align: center;
+
+  font-size: 15px;
+  letter-spacing: 3px;
+  line-height: 1.6;
+
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+
+  text-shadow: 0 0 8px rgba(0,255,255,0.15);
+}
+
+.hero-subtitle br:first-child + * {
+  color: rgba(0,255,255,0.7);
+}
+.status-badge {
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  color: #0ff;
+  opacity: 0.8;
+}
+
+.header-container::before {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  font-size: 10px;
+  font-family: 'Share Tech Mono';
+  color: rgba(0,255,255,0.6);
+  letter-spacing: 2px;
+}
+.fake-cursor {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  background: #0ff;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+body {
+  cursor: url('https://cur.cursors-4u.net/cursors/cur-2/cur116.cur'), auto;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+
+  animation: scanMove 6s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes scanMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(20px); }
+}
+.cursor-glow {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0,255,255,0.2), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  mix-blend-mode: screen;
+}
+.project-image {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-image:hover {
+  transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) scale(1.02);
+  box-shadow: 0 20px 60px rgba(0,255,255,0.2);
+}
+
+/* ================= EXPERIENCE ================= */
+.experience-section {
+  padding: 80px 60px;
+  background: #050505;
+  text-align: center;
+}
+
+.experience-section h2 {
+  font-family: 'Orbitron';
+  font-size: 40px;
+  margin-bottom: 40px;
+}
+
+.timeline {
+  max-width: 700px;
+  margin: auto;
+  position: relative;
+}
+
+
+
+.timeline-item {
+  position: relative;
+  margin: 40px 0;
+  padding: 20px;
+  background: rgba(0,255,255,0.05);
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 10px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+}
+
+.timeline-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+.timeline-item .date {
+  font-size: 12px;
+  color: #0ff;
+  display: block;
+  margin-bottom: 5px;
+}
+.project-links {
+  margin-top: 10px;
+}
+
+.project-links a {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 8px 14px;
+  border: 1px solid #0ff;
+  font-size: 12px;
+  transition: 0.3s;
+}
+
+.project-links a:hover {
+  background: #0ff;
+  color: black;
+  box-shadow: 0 0 10px #0ff;
+}
+
+.hero-desc {
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  opacity: 0.7;
+  max-width: 500px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.cta-buttons a{
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 20px;
+  border: 1px solid #0ff;
+  transition: 0.3s;
+}
+
+.cta-buttons a:hover {
+  background: #0ff;
+  color: black;
+  box-shadow: 0 0 20px #0ff;
+}
+/* ================= AI SHOWCASE ================= */
+.ai-showcase {
+  padding: 100px 60px;
+  background: radial-gradient(circle at center, rgba(0,255,255,0.08), black);
+  text-align: center;
+}
+
+.ai-showcase h2 {
+  font-family: 'Orbitron';
+  font-size: 45px;
+  margin-bottom: 50px;
+}
+
+.ai-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* VIDEO */
+.ai-video video {
+  width: 500px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,255,255,0.2);
+  box-shadow: 0 0 50px rgba(0,255,255,0.25);
+  transition: 0.4s;
+  height: auto;
+  object-fit: contain;
+}
+
+.ai-video video:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 80px rgba(0,255,255,0.4);
+}
+
+/* CONTENT */
+.ai-content {
+  max-width: 520px;
+  text-align: left;
+}
+
+.ai-content h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.ai-content h4 {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #0ff;
+}
+
+.ai-content p {
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+/* FLOW LIST */
+.ai-flow {
+  margin-top: 10px;
+  padding-left: 15px;
+}
+
+.ai-flow li {
+  margin: 6px 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* TECH TAG */
+.ai-points span {
+  display: inline-block;
+  margin: 6px 6px 0 0;
+  padding: 6px 12px;
+  background: #0ff;
+  color: black;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+/* BUTTON */
+.ai-links {
+  margin-top: 20px;
+}
+
+.ai-links a {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 10px 18px;
+  border: 1px solid #0ff;
+  transition: 0.3s;
+}
+
+.ai-links a:hover {
+  background: #0ff;
+  color: black;
+  box-shadow: 0 0 25px #0ff;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .ai-video video {
+    width: 100%;
+  }
+}
+
+/* ================= HERO GRID ONLY ================= */
+.header-container {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: black;
+}
+
+/* GRID ONLY HERE */
+.header-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(0,255,255,0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.25) 1px, transparent 1px);
+
+  background-size: 30px 30px;
+
+  /* 🔥 AI FADE STATE */
+  opacity: 0;
+
+  animation: gridBoot 3.5s ease-out forwards;
+}
+
+@keyframes gridBoot {
+  0% {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(2px);
+  }
+
+  40% {
+    opacity: 0.9;
+    filter: blur(0px);
+  }
+
+  100% {
+    opacity: 0.35; /* final subtle state */
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* OPTIONAL glow layer */
+.header-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(circle at center, rgba(0,255,255,0.12), transparent 60%);
+}
+
+.project-section,
+.about-section,
+.ai-showcase,
+.contact-section,
+.experience-section {
+  background: black;
+}
+.about-section {
+  background: radial-gradient(circle at top, rgba(0,255,255,0.05), black 60%);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,255,255,0.03),
+    rgba(0,255,255,0.03) 1px,
+    transparent 2px,
+    transparent 6px
+  );
+  opacity: 0.4;
+}
+.project-section {
+  background: radial-gradient(circle at center, rgba(0,255,255,0.03), black 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0,255,255,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.2;
+  animation: floatGrid 8s linear infinite;
+}
+
+@keyframes floatGrid {
+  from { transform: translateY(0); }
+  to { transform: translateY(-40px); }
+}
+
+.experience-section {
+  background: linear-gradient(180deg, black, #020b0c);
+  position: relative;
+}
+
+.experience-section::before {
+  content: "SYSTEM LOG / MEMORY ARCHIVE";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 10px;
+  color: rgba(0,255,255,0.2);
+  letter-spacing: 2px;
+}
+.ai-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(0,255,255,0.12), transparent 60%);
+  pointer-events: none;
+  animation: pulseAI 6s infinite;
+}
+
+@keyframes pulseAI {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes gridFlow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 80px 80px;
+  }
+}
+.project-link {
+  pointer-events: none;
+}
+.project-links {
+  position: relative;
+  z-index: 20;
+}
+/* Container untuk gambar vertical side by side */
+.project-images-vertical {
+  display: flex;
+  justify-content: center; /* center kat container */
+  gap: 20px;               /* jarak antara gambar */
+  flex-wrap: wrap;         /* responsive: turun baris bila screen kecil */
+}
+
+/* Gambar vertical A4 mini */
+.project-image.vertical {
+  aspect-ratio: 210 / 297; /* nisbah A4 */
+  width: 200px;            /* saiz kecil, boleh adjust */
+  max-width: 45%;          /* responsive */
+  border: 1px solid #ccc;  
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.project-image.vertical img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-right .project-images {
+  display: flex;
+  gap: 20px; /* space between images */
+  justify-content: center;
+  align-items: center;
+}
+
+.project-right .project-images img {
+  width: 100%;
+  height: 400px; /* same height */
+  object-fit: cover; /* crop if needed */
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow"></div>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- HEADER -->
+<div class="header-container">
+  <canvas id="canvas"></canvas>
+  <button id="myProjectBtn">MY PROJECT</button>
+</div>
+<div class="hero-subtitle">
+  AI SOFTWARE ENGINEER<br>
+  <span id="typing"></span><span class="fake-cursor"></span>
+</div>
+<div class="hero-desc">
+  I design and engineer intelligent systems that merge AI, software, and real-world hardware interaction.
+
+  My focus is building end-to-end digital ecosystems — from interactive front-end interfaces to AI-powered automation systems, IoT devices, and RF-optimized engineering solutions.
+</div>
+
+<section id="experience" class="experience-section">
+  <h2>Experience</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="date">2025 - Present</span>
+      <h3>Front-End Stack Engineer at Nextrend Systems Sdn Bhd</h3>
+      <p>
+        Designed and engineered scalable web architecture for corporate systems while improving UI/UX performance and system reliability.
+
+        Developed an AI-powered hand gesture recognition system for a smart showroom environment, enabling touchless control of lighting, audio, and display systems through real-time computer vision and gesture interpretation.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="date">2025</span>
+      <h3>RF & AI Research</h3>
+      <p>Conducted machine learning–based RF optimization research for microstrip patch antennas, focusing on improving gain, reducing return loss, and enhancing signal efficiency for 5.2GHz wireless systems.</p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="date">2024</span>
+      <h3>IoT Developer</h3>
+      <p>Built an IoT-based autonomous agriculture system featuring smart irrigation, sensor-driven decision making, and remote monitoring for automated farming operations.
+
+         Integrated embedded hardware with cloud-based control systems to enable real-time environmental response.</p>
+    </div>
+
+    <div class="timeline-item">
+  <span class="date">2022</span>
+
+  <h3>Front-End Web Developer Intern at HeiTech Padu Berhad</h3>
+
+  <p>
+    Developed a responsive landing page for an internal staff announcement
+    system, enabling employees to access company notices, events, and important
+    updates through a centralized web interface. Implemented a modern and
+    user-friendly front-end using HTML, CSS, and JavaScript while ensuring
+    responsive design and improved user experience.
+  </p>
+</div>
+  </div>
+</section>
+
+
+<!-- ================= AI SHOWCASE ================= -->
+<section id="projects" class="ai-showcase">
+
+  <h2>AI Gesture Control System</h2>
+
+  <div class="ai-container">
+
+    <!-- LEFT -->
+    <div class="ai-video">
+      <video
+        src="bearbrick.mp4"
+        controls
+        loop
+        playsinline>
+      </video>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="ai-content">
+
+      <h3>Touchless Smart Showroom System</h3>
+
+      <p>
+        Engineered a real-time AI gesture control system integrated with a
+        custom-built front-end interface to enable intuitive, touchless
+        interaction in a smart showroom environment.
+      </p>
+
+      <h4>System Interaction</h4>
+
+      <ul class="ai-flow">
+        <li>👋 Peace Gesture → Activate System</li>
+        <li>✋ Hand Raise → Select Experience Mode</li>
+        <li>🤏 Finger Pinch → Adjust Volume (distance-based)</li>
+        <li>✊ Fist Gesture → Turn Off System</li>
+      </ul>
+
+      <h4>User Experience Design</h4>
+
+      <ul class="ai-flow">
+        <li>5 interactive rooms (Welcome, Kitchen, Cinema, etc.)</li>
+        <li>Sound profiles: Soft / Luxury /Silent</li>
+        <li>Smooth UI transitions with real-time feedback</li>
+      </ul>
+
+      <div class="ai-points">
+        <span>Computer Vision</span>
+        <span>Gesture Recognition</span>
+        <span>Real-time Processing</span>
+        <span>Automation System</span>
+        <span>Frontend Integration</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= NEXTREND ================= -->
+<section class="project-section">
+
+  <div class="project-left">
+    <h1>Nextrend Systems Sdn Bhd</h1>
+    <span>Web Architecture</span>
+  </div>
+
+  <div class="project-right">
+
+    <div class="project-image">
+
+      <a href="https://www.nextrendy.com/" target="_blank" class="project-link"></a>
+
+      <div class="slider">
+        <img src="website.png">
+        <img src="website2.png">
+      </div>
+
+      <button class="slider-arrow arrow-left">&#10094;</button>
+      <button class="slider-arrow arrow-right">&#10095;</button>
+
+    </div>
+
+    <div class="tech-badges">
+      <span>Next.js</span>
+      <span>TypeScript</span>
+      <span>Tailwind CSS</span>
+    </div>
+
+    <p>
+      Developed a high-end corporate website using Next.js,
+      TypeScript, and Tailwind CSS. Focused on creating a minimalist
+      and scalable layout architecture aligned with architectural
+      audio branding. Improved usability and presentation flow.
+    </p>
+
+    <div class="project-links">
+      <a href="https://www.nextrendy.com/" target="_blank">
+        Live Demo
+      </a>
+    </div>
+
+  </div>
+
+</section>
+    
+
+<section class="project-section">
+  <div class="project-left">
+    <h1>Automated Agriculture Robot</h1>
+    <span>IoT + Embedded Systems</span>
+  </div>
+  <div class="project-right">
+    <div class="project-image">
+      <div class="slider">
+        <img src="/projectimg/AAR1.jpeg"/>
+        <img src="/projectimg/AAR2.jpeg"/>
+        <img src="/projectimg/AAR3.jpeg"/>
+        <img src="/projectimg/AAR4.jpeg"/>
+      </div>
+
+      <button class="slider-arrow arrow-left">&#10094;</button>
+      <button class="slider-arrow arrow-right">&#10095;</button>
+    </div>
+    <div class="tech-badges"><span>ESP8266</span><span>Arduino IDE</span><span>Blynk</span></div>
+    <p>Designed and implemented an IoT-enabled smart farming robot with soil moisture sensors, automated irrigation, L298N motor driver, and automatic seeding mechanism. Emphasized modularity and scalability.</p>
+  </div>
+</section>
+
+<section class="project-section">
+  <div class="project-left">
+    <h1>AI-Optimized Patch Antenna</h1>
+    <span>RF Engineering + Machine Learning</span>
+  </div>
+
+  <div class="project-right">
+    <!-- Show both images side by side -->
+    <div class="project-images">
+      <img src="/projectimg/CP1.jpeg" alt="Patch Antenna 1"/>
+      <img src="/projectimg/CP2.jpeg" alt="Patch Antenna 2"/>
+    </div>
+
+    <div class="tech-badges">
+      <span>RF Simulation</span><span>Random Forest</span><span>MLP</span>
+    </div>
+
+    <p>
+      Developed a high-efficiency 5.2GHz Microstrip Patch Antenna leveraging ML models...
+    </p>
+  </div>
+</section>
+
+<!--<section class="project-section">
+  <div class="project-left">
+    <h1>HeiTech Landing Page</h1>
+    <span>Full-Stack Web Development</span>
+  </div>
+  <div class="project-right">
+    <div class="project-image">
+      <div class="slider"><img src="heitech.png"/></div>
+      <button class="slider-arrow arrow-left">&#10094;</button>
+      <button class="slider-arrow arrow-right">&#10095;</button>
+    </div>
+    <div class="tech-badges"><span>React</span><span>Node.js</span><span>CRUD</span></div>
+    <p>Developed front-end & back-end with full CRUD functionalities, drag & drop sorting, timezone adjustments, and enhanced security. Integrated link management for admin workflow efficiency.</p>
+  </div>
+</section>-->
+
+<section class="project-section">
+  <div class="project-left">
+    <h1>Audio System Enhancements</h1>
+    <span>Front-End Stack Engineer</span>
+  </div>
+
+  <div class="project-right">
+    <!-- Show both images side by side -->
+    <div class="project-images">
+      <img src="/projectimg/ASE2.png" alt="Audio System 2"/>
+      <img src="/projectimg/ASE1.png" alt="Audio System 1"/>
+    </div>
+
+    <div class="tech-badges">
+      <span>Front-End</span>
+      <span>UX</span>
+      <span>Optimization</span>
+    </div>
+
+    <p>
+      Implemented performance optimizations and feature enhancements for sound systems at SkyBar (Traders Hotel KL) and private residences. Focused on improving system stability, audio quality, and user experience.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about" class="about-section">
+  <h2>About Me</h2>
+  <p>Hi, I’m Nur Mimi Hasmida binti Suhairul, a Front-End Stack Engineer and AI system developer specializing in intelligent human–machine interaction systems.
+
+I build end-to-end digital solutions that combine software engineering, artificial intelligence, IoT automation, and RF system optimization.
+
+My work includes AI gesture-controlled smart environments, IoT-based autonomous systems, and machine learning–enhanced RF antenna design for real-world applications.
+
+I focus on creating systems that are not just functional — but intelligent, responsive, and human-centered.</p>
+  <div class="skills">
+    <span>AI Systems</span><span>Computer Vision</span><span>Front-End Engineering</span><span>IoT Automation</span><span>RF Engineering</span><span>Machine Learning</span><span>Embedded System</span><span>Real Time Interaction Design</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <h2>Let's Build Something Together 🚀</h2>
+  <p>I'm open for opportunities in Front-End, AI & IoT.</p>
+
+  <div class="cta-buttons">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nurmimihasmida21@gmail.com" target="_blank">
+  Hire Me
+</a>
+    <a href="/RESUME NUR MIMI HASMIDA BINTI SUHAIRUL.pdf" target="_blank">Download Resume</a>
+  </div>
+
+  <div class="social-links">
+    <a href="http://www.linkedin.com/in/mimihasmida" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<button id="backToTop">↑ Top</button>
+
+<script>
+const roles = ["WEB DEVELOPMENT","IOT","RF SYSTEMS","ARTIFICIAL INTELLIGENCE"];
+let i = 0;
+
+setInterval(() => {
+  document.getElementById("typing").textContent = roles[i];
+  i = (i + 1) % roles.length;
+}, 2000);
+// Back to top
+const backBtn=document.getElementById('backToTop');
+backBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll',()=>{ backBtn.style.display=window.scrollY>300?'block':'none'; });
+
+// Scroll to first project
+document.getElementById("myProjectBtn").addEventListener("click",()=>{ document.querySelector(".ai-showcase").scrollIntoView({behavior:"smooth"}); });
+
+// Slider functionality
+document.querySelectorAll('.project-image').forEach(container=>{
+  const slider=container.querySelector('.slider');
+  const slides=slider.querySelectorAll('img');
+  const leftBtn=container.querySelector('.arrow-left');
+  const rightBtn=container.querySelector('.arrow-right');
+  let index=0; const total=slides.length;
+  let interval=setInterval(nextSlide,3000);
+  function nextSlide(){ index=(index+1)%total; slider.style.transform=`translateX(-${index*100}%)`; }
+  function prevSlide(){ index=(index-1+total)%total; slider.style.transform=`translateX(-${index*100}%)`; }
+  leftBtn.addEventListener('click',()=>{ prevSlide(); resetInterval(); });
+  rightBtn.addEventListener('click',()=>{ nextSlide(); resetInterval(); });
+  function resetInterval(){ clearInterval(interval); interval=setInterval(nextSlide,3000); }
+  // Drag functionality
+  let isDragging=false,startX=0,currentTranslate=0,prevTranslate=0;
+  let moved = false;
+  slider.addEventListener('mousedown',startDrag);
+  slider.addEventListener('touchstart',startDrag);
+  window.addEventListener('mouseup',endDrag);
+  window.addEventListener('touchend',endDrag);
+  window.addEventListener('mousemove',drag);
+  window.addEventListener('touchmove',drag);
+  function startDrag(e){ isDragging=true; startX=e.type.includes('mouse')?e.pageX:e.touches[0].clientX; }
+  function drag(e){
+  if(!isDragging) return;
+
+  moved = true; // 🔥 detect movement
+
+  const x=e.type.includes('mouse')?e.pageX:e.touches[0].clientX;
+  const diff=x-startX;
+  const w=container.offsetWidth;
+
+  currentTranslate=prevTranslate+diff;
+
+  if(currentTranslate>0) currentTranslate=0;
+  if(currentTranslate<-w*(total-1)) currentTranslate=-w*(total-1);
+
+  slider.style.transform = `translateX(-${index * 100}%)`;
+}
+  function endDrag(){
+  if(!isDragging) return;
+
+  isDragging=false;
+  prevTranslate=currentTranslate;
+  index=Math.round(-currentTranslate/container.offsetWidth);
+
+  // reset moved after drag
+  setTimeout(()=>{ moved = false; }, 50);
+}
+slider.addEventListener('click', (e) => {
+  if(moved){
+    e.preventDefault(); // block click if dragging
+  }
+});
+});
+
+// Canvas animation (particles effect)
+
+window.addEventListener("load", async () => {
+
+  await document.fonts.load("100px 'Press Start 2P'");
+
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const text = "MIMI HASMIDA";
+
+  ctx.font = "bold 100px 'Press Start 2P'";
+
+  const textWidth = ctx.measureText(text).width;
+  const x = (canvas.width - textWidth) / 2;
+  const y = canvas.height / 2;
+
+  ctx.fillStyle = "white";
+  ctx.fillText(text, x, y);
+
+  const imageData = ctx.getImageData(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  class Particle {
+    constructor(x, y) {
+      this.x = x;
+      this.y = y;
+      this.baseX = x;
+      this.baseY = y;
+      this.char = Math.random() > 0.5 ? "0" : "1";
+    }
+
+    draw() {
+      ctx.fillStyle = "white";
+      ctx.font = "8px monospace";
+      ctx.fillText(this.char, this.x, this.y);
+    }
+
+    update(mouse) {
+      let dx = this.x - mouse.x;
+      let dy = this.y - mouse.y;
+
+      let dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < 40) {
+        this.x += dx / 5;
+        this.y += dy / 5;
+      } else {
+        this.x += (this.baseX - this.x) * 0.05;
+        this.y += (this.baseY - this.y) * 0.05;
+      }
+    }
+  }
+
+  const particles = [];
+
+  for (let py = 0; py < canvas.height; py += 8) {
+    for (let px = 0; px < canvas.width; px += 8) {
+
+      const index = (py * canvas.width + px) * 4;
+
+      if (imageData.data[index + 3] > 128) {
+        particles.push(new Particle(px, py));
+      }
+    }
+  }
+
+  const mouse = {
+    x: null,
+    y: null
+  };
+
+  window.addEventListener("mousemove", e => {
+    mouse.x = e.x;
+    mouse.y = e.y;
+  });
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.update(mouse);
+      p.draw();
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+});
+// Fade-in on scroll
+const sections=document.querySelectorAll('.project-section');
+const observer=new IntersectionObserver((entries,obs)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show'); obs.unobserve(entry.target);}});},{threshold:0.2});
+sections.forEach(s=>observer.observe(s));
+
+document.addEventListener("mousemove", (e) => {
+  const x = e.clientX / window.innerWidth;
+  const y = e.clientY / window.innerHeight;
+
+  const moveX = x * 100; // 🔥 BESARKAN
+  const moveY = y * 100;
+
+  document.body.style.backgroundPosition = `${moveX}px ${moveY}px`;
+});
+
+let targetX = 0, targetY = 0;
+let currentX = 0, currentY = 0;
+
+document.addEventListener("mousemove", (e) => {
+  targetX = (e.clientX / window.innerWidth) * 100;
+  targetY = (e.clientY / window.innerHeight) * 100;
+});
+
+function animateBG() {
+  currentX += (targetX - currentX) * 0.05;
+  currentY += (targetY - currentY) * 0.05;
+
+  document.body.style.backgroundPosition = `${currentX}px ${currentY}px`;
+
+  requestAnimationFrame(animateBG);
+}
+
+animateBG();
+
+const glow = document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove", (e) => {
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+class BinaryParticle {
+  constructor() {
+    this.reset();
+  }
+
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.speed = 1 + Math.random() * 3;
+    this.char = Math.random() > 0.5 ? "0" : "1";
+    this.size = 10 + Math.random() * 10;
+    this.opacity = Math.random() * 0.8 + 0.2;
+  }
+
+  update() {
+    this.y += this.speed;
+
+    // slight side drift
+    this.x += Math.sin(this.y * 0.01) * 0.5;
+
+    if (this.y > canvas.height) {
+      this.y = 0;
+      this.x = Math.random() * canvas.width;
+    }
+  }
+
+  draw(ctx) {
+    ctx.fillStyle = `rgba(0,255,255,${this.opacity})`;
+    ctx.font = `${this.size}px monospace`;
+    ctx.fillText(this.char, this.x, this.y);
+  }
+}
+</script>
+</body>
+</html>

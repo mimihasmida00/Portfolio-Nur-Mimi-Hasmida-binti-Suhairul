@@ -1,0 +1,76 @@
+.projects-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
+
+/* EACH FULL SCREEN */
+.project-section {
+  position: relative;
+  height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+/* BACKGROUND IMAGE */
+.project-bg {
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  filter: brightness(0.6);
+  transform: translateY(0);
+  transition: transform 0.2s linear;
+}
+
+/* GLASS CONTENT */
+.project-content {
+  position: absolute;
+  bottom: 15%;
+  left: 8%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding: 40px 50px;
+  border-radius: 20px;
+  max-width: 500px;
+  color: white;
+  transition: 1s ease;
+}
+
+.project-content h1 {
+  font-size: 50px;
+  letter-spacing: 3px;
+}
+
+.project-content p {
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+/* HIDDEN */
+.hidden {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* SHOW */
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 35px;
+  border: 1px solid white;
+  border-radius: 50px;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: white;
+  color: black;
+}
